@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: resturant-api
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings_prod
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DB_SCHEMA
+        value: resturant
+      - key: CORS_ORIGINS
+        value: https://resturant-zerox.vercel.app
+      # Connection string of an existing Render Postgres. Set it in the dashboard.
+      - key: DATABASE_URL
+        sync: false
